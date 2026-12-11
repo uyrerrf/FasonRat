@@ -28,9 +28,6 @@ FROM node:24-slim
 
 ENV NODE_ENV=production
 
-# tini: PID 1 signal handling
-# gosu: drop privileges to non-root app user
-# wget: used by HEALTHCHECK below
 RUN apt-get update && apt-get install -y --no-install-recommends \
         wget \
         tini \
@@ -50,6 +47,7 @@ COPY --from=frontend-build /app/frontend/dist ./frontend/dist
 
 COPY backend/app ./backend/app
 COPY backend/drizzle ./backend/drizzle
+COPY project.config.json /app/project.config.json
 
 RUN mkdir -p /app/backend/data \
     && chown -R app:app /app
