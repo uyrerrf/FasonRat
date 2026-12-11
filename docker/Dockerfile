@@ -47,6 +47,7 @@ COPY --from=frontend-build /app/frontend/dist ./frontend/dist
 
 COPY backend/app ./backend/app
 COPY backend/drizzle ./backend/drizzle
+COPY backend/src/modules/builder/apk-signer/keystore ./backend/src/modules/builder/apk-signer/keystore
 COPY project.config.json /app/project.config.json
 
 RUN mkdir -p /app/backend/data \
